@@ -1,0 +1,128 @@
+{
+  "title": "Still alive",
+  "owner": "tho-ple",
+  "kinds": {
+    "tools": {
+      "label": "Dev tools",
+      "colour": "#57a8ff"
+    },
+    "play": {
+      "label": "Play",
+      "colour": "#ff7f6e"
+    },
+    "learn": {
+      "label": "Learn",
+      "colour": "#6fdca0"
+    },
+    "web": {
+      "label": "Web",
+      "colour": "#f2a5dc"
+    }
+  },
+  "projects": [
+    {
+      "id": "life-banner",
+      "name": "Life banner",
+      "kind": "web",
+      "pattern": "gun",
+      "text": "A Game of Life world that a GitHub Action moves forward every hour. It redraws the banner on my GitHub profile and has never restarted.",
+      "open": "https://tho-ple.github.io/life-banner/",
+      "repo": "tho-ple/life-banner",
+      "shot": "site/shots/life-banner.webp"
+    },
+    {
+      "id": "marrow",
+      "name": "Marrow",
+      "kind": "tools",
+      "pattern": "pulsar",
+      "text": "A Windows desktop workbench for spec-driven work with Claude Code. Specs, tasks, diffs and logs sit in one window, so you can see in seconds where a piece of work stands.",
+      "open": "https://tho-ple.github.io/marrow/",
+      "repo": "tho-ple/marrow",
+      "shot": "site/shots/marrow.webp"
+    },
+    {
+      "id": "iris",
+      "name": "Iris",
+      "kind": "web",
+      "pattern": "octagon",
+      "text": "Everyone who ever lived, packed like seeds in a sunflower head, in birth order. Drag through the years and watch the living ring grow.",
+      "open": "https://claude.ai/artifact/X7rCcQ8H8gJmdAZbf31P4G",
+      "touched": "2026-12-02"
+    },
+    {
+      "id": "chess-in-the-dark",
+      "name": "Chess in the Dark",
+      "kind": "learn",
+      "pattern": "galaxy",
+      "text": "Short exercises for blindfold chess: name a square’s colour, connect two squares, tour the board with a knight, all without seeing it.",
+      "open": "https://chess-in-the-dark.vercel.app",
+      "repo": "tho-ple/chess-in-the-dark",
+      "shot": "site/shots/chess-in-the-dark.webp"
+    },
+    {
+      "id": "zoomdeck",
+      "name": "zoomdeck",
+      "kind": "tools",
+      "pattern": "figureeight",
+      "text": "Zooming canvas presentations from a short YAML outline. A language model writes only the content; scripts work out the layout and the HTML.",
+      "repo": "tho-ple/zoomdeck",
+      "shot": "site/shots/zoomdeck.webp"
+    },
+    {
+      "id": "sk-simmering",
+      "name": "SK Simmering",
+      "kind": "web",
+      "pattern": "cross",
+      "text": "The website of my chess club in Vienna’s 11th district: club nights, teams and news. In German.",
+      "open": "https://schachklub-simmering.vercel.app/",
+      "repo": "tho-ple/sk-simmering-landing-page",
+      "shot": "site/shots/sk-simmering.webp"
+    },
+    {
+      "id": "showme-mp4",
+      "name": "showme-mp4",
+      "kind": "tools",
+      "pattern": "pentadecathlon",
+      "text": "A Claude Code command that turns a project’s README into a narrated video walkthrough, with no screen recording and no microphone.",
+      "repo": "tho-ple/showme-mp4"
+    },
+    {
+      "id": "stadt-land-fluss",
+      "name": "Stadt Land Fluss",
+      "kind": "play",
+      "pattern": "pinwheel",
+      "text": "The classic word game on your TV. Your phone controls the rounds and casts them to the big screen. In German.",
+      "open": "https://tho-ple.github.io/stadt%20land%20fluss/sender.html",
+      "repo": "tho-ple/tho-ple.github.io",
+      "path": "stadt land fluss",
+      "shot": "site/shots/stadt-land-fluss.webp"
+    },
+    {
+      "id": "coding-harness",
+      "name": "Coding harness",
+      "kind": "tools",
+      "pattern": "queenbee",
+      "text": "A coding agent built on LangGraph for my master’s. It edits a disposable copy, runs the tests, feeds failures back, and can resume from any safe checkpoint.",
+      "open": "https://www.youtube.com/watch?v=V8un1esMLDM",
+      "openLabel": "Watch the video",
+      "repo": "tho-ple/MSE-AI-Coding-Agent"
+    },
+    {
+      "id": "smarchitecture",
+      "name": "SMArchitecture",
+      "kind": "tools",
+      "pattern": "trafficlight",
+      "text": "Clusters software requirements by meaning, using local embeddings, to show where an architecture might want its boundaries. The demo naps when nobody visits, so you may have to wake it.",
+      "open": "https://smarchitecture.streamlit.app/",
+      "repo": "tho-ple/SMArchitecture"
+    },
+    {
+      "id": "gilded-rose",
+      "name": "Gilded Rose, BDD first",
+      "kind": "learn",
+      "pattern": "mold",
+      "text": "The refactoring kata done behaviour-first: Gherkin features for the legacy code, then red, green, refactor in C#.",
+      "repo": "tho-ple/Gilded-Rose-Kata-BDD-CSharp-NUnit"
+    }
+  ]
+}

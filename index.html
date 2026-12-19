@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still alive: things Thomas Pleiner builds</title>
+<meta name="description" content="Every colony is a project. The faster it beats, the more recently I worked on it.">
+<meta property="og:title" content="Still alive: things Thomas Pleiner builds">
+<meta property="og:description" content="Every colony is a project. The faster it beats, the more recently I worked on it.">
+<meta property="og:image" content="https://tho-ple.github.io/site/og.png">
+<meta property="og:url" content="https://tho-ple.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071422">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="site/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<main>
+  <section id="world" aria-label="Projects">
+    <canvas id="cells" aria-hidden="true"></canvas>
+    <header id="head">
+      <h1 id="title"><span class="sr">Still alive</span></h1>
+      <p>I’m Thomas Pleiner, and these are the things I build. Every colony is a project. The faster it beats, the more recently I worked on it.</p>
+    </header>
+    <nav id="colonies" aria-label="Projects"></nav>
+    <div id="bar">
+      <button id="pause" type="button">Pause</button>
+      <a href="#log">See them as a list</a>
+      <span id="hint">Draw anywhere to add cells</span>
+    </div>
+  </section>
+  <section id="log">
+    <h2>Last worked on</h2>
+    <p>One square per week, the last six months. Brighter means more commits.</p>
+    <ol id="rows"></ol>
+  </section>
+</main>
+<footer>
+  <span id="asof"></span>
+  <a href="https://github.com/tho-ple">GitHub</a>
+  <a href="https://github.com/tho-ple/tho-ple.github.io">Source of this page</a>
+</footer>
+<dialog id="sheet" aria-labelledby="s-name">
+  <button id="s-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div id="s-pic"></div>
+  <div id="s-body">
+    <p id="s-kind"></p>
+    <h2 id="s-name"></h2>
+    <p id="s-text"></p>
+    <div id="s-links"></div>
+    <div id="s-weeks" class="weeks"></div>
+    <p id="s-last"></p>
+    <p id="s-pattern"></p>
+    <div id="s-nav"><button id="s-prev" type="button">Previous</button><button id="s-next" type="button">Next</button></div>
+  </div>
+</dialog>
+<noscript>This page draws its projects with JavaScript. Everything is also on <a href="https://github.com/tho-ple">GitHub</a>.</noscript>
+<script type="module" src="site/page.js"></script>
+</body>
+</html>
