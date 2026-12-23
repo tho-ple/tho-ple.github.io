@@ -1,6 +1,7 @@
 // Everything for the project page. Run `node site.mjs` to see the commands.
-import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
-import { execFileSync, exec } from 'node:child_process';
+import { readFileSync, writeFileSync, existsSync, statSync, mkdtempSync, rmSync } from 'node:fs';
+import { execFileSync, exec, spawn } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, normalize, extname, sep } from 'node:path';
@@ -81,6 +82,27 @@ async function add(repo, where) {
   await update();
 }
 
+// Opens the project's `open` link in headless Chrome and saves what a visitor sees. CHROME overrides the path.
+async function shot(id) {
+  const file = ['projects.json', 'projects.local.json'].find(f => read(f, { projects: [] }).projects.some(p => p.id === id)), cfg = file && read(file), p = cfg?.projects.find(p => p.id === id);
+  if (!p?.open) throw new Error(`Which project? It needs an "open" link: ${all().filter(p => p.open).map(p => p.id).join(', ')}`);
+  const chrome = [process.env.CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(f => f && existsSync(f));
+  if (!chrome) throw new Error('Chrome not found. Set CHROME to its path.');
+  const dir = mkdtempSync(join(tmpdir(), 'shot-')), c = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', '--enable-unsafe-swiftshader', '--no-first-run', '--hide-scrollbars', `--user-data-dir=${dir}`, 'about:blank'], { stdio: 'ignore' }), wait = ms => new Promise(r => setTimeout(r, ms));
+  try {
+    const portFile = join(dir, 'DevToolsActivePort'); for (let i = 0; i < 60 && !existsSync(portFile); i++) await wait(250);
+    await wait(200); const port = readFileSync(portFile, 'utf8').split('\n')[0], tab = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page');
+    const ws = new WebSocket(tab.webSocketDebuggerUrl), open = new Map(); let n = 0; await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = no; });
+    ws.onmessage = m => { const d = JSON.parse(m.data); open.get(d.id)?.(d); }; const send = (method, params = {}) => new Promise(r => { open.set(++n, r); ws.send(JSON.stringify({ id: n, method, params })); });
+    await send('Emulation.setDeviceMetricsOverride', { width: 1100, height: 688, deviceScaleFactor: 1, mobile: false });
+    const nav = await send('Page.navigate', { url: p.open }); if (nav.result?.errorText) throw new Error(`${p.open}: ${nav.result.errorText}`);
+    await wait(5000);
+    const status = (await send('Runtime.evaluate', { expression: "performance.getEntriesByType('navigation')[0]?.responseStatus" })).result.result.value; if (status >= 400) throw new Error(`${p.open} answers ${status}, kept the old picture`);
+    const pic = await send('Page.captureScreenshot', { format: 'webp', quality: 84 }); ws.close();
+    p.shot ??= `site/shots/${id}.webp`; writeFileSync(at(p.shot), Buffer.from(pic.result.data, 'base64')); write(file, cfg); console.log(`Saved ${p.shot}`);
+  } finally { c.kill(); await wait(600); try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {} }
+}
+
 async function test() {
   const { PATTERNS, parse } = await import('./site/patterns.js'), bad = [], cfg = read('projects.json');
   const step = s => {
@@ -120,9 +142,10 @@ async function serve(quiet) {
 }
 
 const [cmd, a, b] = process.argv.slice(2);
-const run = { open: () => serve(a === '--quiet'), update, scan, add: () => add(a, b), test }[cmd];
+const run = { open: () => serve(a === '--quiet'), update, scan, add: () => add(a, b), shot: () => shot(a), test }[cmd];
 if (!run) console.log(`node site.mjs open               show the page here, private projects included
 node site.mjs add owner/repo     put a repo on the page (--local: only on this PC)
+node site.mjs shot id            take a new screenshot of a project
 node site.mjs scan               list public repos that are not on the page
 node site.mjs update             fetch the latest commits
 node site.mjs test               check patterns and projects`);
