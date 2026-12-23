@@ -21,6 +21,16 @@
   },
   "projects": [
     {
+      "id": "na-schau-ma",
+      "name": "Na schau ma",
+      "kind": "play",
+      "pattern": "tumbler",
+      "text": "Three tarot cards for the new year, drawn as papercuts with shimmering gold. You guess first, then the oracle answers with Viennese cheek. In German.",
+      "open": "https://tho-ple.github.io/na-schau-ma/",
+      "repo": "tho-ple/na-schau-ma",
+      "shot": "site/shots/na-schau-ma.webp"
+    },
+    {
       "id": "life-banner",
       "name": "Life banner",
       "kind": "web",
