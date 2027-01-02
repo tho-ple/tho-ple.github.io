@@ -65,7 +65,6 @@
       "kind": "learn",
       "pattern": "galaxy",
       "text": "Short exercises for blindfold chess: name a square’s colour, connect two squares, tour the board with a knight, all without seeing it.",
-      "open": "https://chess-in-the-dark.vercel.app",
       "repo": "tho-ple/chess-in-the-dark",
       "shot": "site/shots/chess-in-the-dark.webp"
     },
